@@ -26,8 +26,8 @@ const dmSans = DM_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.dinesotto.com"),
   title: {
-    default: "DineSotto — Quiet Restaurants in London",
-    template: "%s — DineSotto",
+    default: "DineSotto | Quiet Restaurants in London",
+    template: "%s | DineSotto",
   },
   description:
     "Find quiet restaurants in London where you can actually hear each other. Rated by noise level, music volume, and time of day.",
@@ -57,7 +57,7 @@ export const metadata: Metadata = {
     locale: "en_GB",
     url: "https://www.dinesotto.com",
     siteName: "DineSotto",
-    title: "DineSotto — Quiet Restaurants in London",
+    title: "DineSotto | Quiet Restaurants in London",
     description:
       "Find quiet restaurants in London where you can actually hear each other. Rated by noise level, music volume, and time of day.",
     images: [
@@ -65,13 +65,13 @@ export const metadata: Metadata = {
         url: "https://www.dinesotto.com/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "DineSotto — Quiet Restaurants in London",
+        alt: "DineSotto | Quiet Restaurants in London",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "DineSotto — Quiet Restaurants in London",
+    title: "DineSotto | Quiet Restaurants in London",
     description:
       "Find quiet restaurants in London where you can actually hear each other. Rated by noise level, music volume, and time of day.",
     images: ["https://www.dinesotto.com/og-image.jpg"],
@@ -79,9 +79,6 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
-  },
-  alternates: {
-    canonical: "https://www.dinesotto.com",
   },
 };
 

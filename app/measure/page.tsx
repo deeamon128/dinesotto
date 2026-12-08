@@ -5,6 +5,7 @@ export const metadata: Metadata = {
   title: "Noise Meter",
   description:
     "Measure the noise level of any restaurant in real time using your phone's microphone. No app needed.",
+  alternates: { canonical: "/measure" },
 };
 
 export default function MeasurePage() {

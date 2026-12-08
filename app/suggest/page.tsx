@@ -1,5 +1,12 @@
 import SuggestForm from "@/components/rate/SuggestForm";
 
+export const metadata = {
+  title: "Suggest a Restaurant",
+  description:
+    "Know a quiet restaurant in London? Suggest it for the DineSotto guide.",
+  alternates: { canonical: "/suggest" },
+};
+
 export default function SuggestPage() {
   return (
     <main>

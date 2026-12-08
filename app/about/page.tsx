@@ -2,6 +2,7 @@ export const metadata = {
   title: "Our Story",
   description:
     "DineSotto was built by someone hard of hearing who couldn't find a quiet restaurant guide. So she built one.",
+  alternates: { canonical: "/about" },
 };
 
 import { Suspense } from "react";

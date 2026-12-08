@@ -16,6 +16,9 @@ const PRICE_LABEL: Record<number, string> = {
   4: '££££',
 }
 
+// The database value for a venue's noise, or null when it has not been rated yet.
+export type NoiseLevel = Exclude<DbRestaurant['noise_level'], 'first' | null>
+
 export function mapRestaurant(r: DbRestaurant) {
   return {
     id:           r.id,
@@ -36,6 +39,7 @@ export function mapRestaurant(r: DbRestaurant) {
     spacingScore: r.spacing_score,
     ratings:      r.rating_count,
     noise:        NOISE_LABEL[r.noise_level ?? 'moderate'] ?? 'Moderate',
+    noiseLevel:   (r.noise_level && r.noise_level !== 'first' ? r.noise_level : null) as NoiseLevel | null,
     bestTime:     r.best_time_label ?? '',
     tags:         r.tags ?? [],
     bookingUrl:   r.booking_url ?? null,

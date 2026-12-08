@@ -1,5 +1,7 @@
 import Link from "next/link";
 import SottoLogo from "@/components/ui/SottoLogo";
+import { fetchAreaPages } from "@/lib/supabase/areas";
+import { areaHref } from "@/lib/areas";
 
 const NAV = [
   {
@@ -36,11 +38,20 @@ const NAV = [
 
 const yearNow = new Date().getFullYear();
 
-export default function Footer() {
+export default async function Footer() {
+  const areaPages = await fetchAreaPages();
+  const columns = [
+    ...NAV,
+    {
+      heading: "Areas",
+      links: areaPages.map((a) => ({ label: a.name, href: areaHref(a) })),
+    },
+  ];
+
   return (
     <footer className="bg-ivory-dark border-t border-warm-border">
       {/* Main footer */}
-      <div className="max-w-5xl mx-auto px-8 py-16 grid grid-cols-2 md:grid-cols-4 gap-12">
+      <div className="max-w-5xl mx-auto px-8 py-16 grid grid-cols-2 md:grid-cols-5 gap-12">
         {/* Brand col */}
         <div className="flex flex-col gap-5">
           <SottoLogo className="h-14 w-auto self-start" darkMode={false} />
@@ -50,7 +61,7 @@ export default function Footer() {
         </div>
 
         {/* Nav cols */}
-        {NAV.map(({ heading, links }) => (
+        {columns.map(({ heading, links }) => (
           <div key={heading}>
             <p className="font-sans text-[0.6rem] tracking-[0.18em] uppercase text-muted/40 mb-5">
               {heading}

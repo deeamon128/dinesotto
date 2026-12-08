@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   title: "The Noise Problem",
   description:
     "Why restaurant noise matters. The science, the data, and who it affects.",
+  alternates: { canonical: "/noise" },
 };
 
 export default function NoisePage() {

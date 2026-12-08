@@ -3,6 +3,7 @@ import { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description: "How DineSotto collects and uses your data.",
+  alternates: { canonical: "/privacy" },
 };
 
 export default function PrivacyPage() {
