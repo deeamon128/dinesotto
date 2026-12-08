@@ -97,16 +97,7 @@ export default async function RestaurantPage({ params }: Props) {
     servesCuisine: restaurant.cuisine,
     priceRange: restaurant.price,
     image: restaurant.photo ?? undefined,
-    aggregateRating:
-      restaurant.ratings > 0
-        ? {
-            "@type": "AggregateRating",
-            ratingValue: restaurant.score,
-            ratingCount: restaurant.ratings,
-            bestRating: 10,
-            worstRating: 0,
-          }
-        : undefined,
+    // aggregateRating left out on purpose: add it back once venues have enough approved ratings.
   };
 
   return (
