@@ -7,6 +7,8 @@ import CTABand from "@/components/home/CTABand";
 import { getRestaurants } from "@/lib/supabase/queries";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { SITE_NAME, SITE_URL } from "@/lib/seo";
+import { fetchAreaPages } from "@/lib/supabase/areas";
+import { areaHref } from "@/lib/areas";
 
 export const metadata = {
   alternates: { canonical: "/" },
@@ -29,6 +31,7 @@ export default async function Home() {
     { count: totalRestaurants },
     { count: verifiedCount },
     { count: ratingsCount },
+    areaPages,
   ] = await Promise.all([
     getRestaurants(),
     getRestaurants({ orderBy: "created_at", limit: 3 }),
@@ -41,6 +44,7 @@ export default async function Home() {
       .from("ratings")
       .select("*", { count: "exact", head: true })
       .eq("status", "approved"),
+    fetchAreaPages(),
   ]);
 
   const schema = {
@@ -81,6 +85,7 @@ export default async function Home() {
           area,
           noise,
         }))}
+        areaLinks={areaPages.map((a) => ({ name: a.name, href: areaHref(a) }))}
       />
       <TrustBar
         totalRestaurants={totalRestaurants ?? 0}

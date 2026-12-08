@@ -7,16 +7,6 @@ import { Search } from "lucide-react";
 import { MappedRestaurant } from "@/lib/supabase/mappers";
 import { trackEvent } from "@/lib/analytics";
 
-const AREAS = [
-  "Covent Garden",
-  "Notting Hill",
-  "Soho",
-  "Shoreditch",
-  "South Kensington",
-  "Camden",
-  "Mayfair",
-];
-
 export type SearchRestaurant = Pick<
   MappedRestaurant,
   "name" | "slug" | "cuisine" | "area" | "noise"
@@ -24,6 +14,7 @@ export type SearchRestaurant = Pick<
 
 interface Props {
   restaurants: SearchRestaurant[];
+  areaLinks: { name: string; href: string }[];
 }
 
 // Lowercase and strip accents, so "cafe" matches "Café".
@@ -58,7 +49,7 @@ function matchRank(r: SearchRestaurant, query: string): number | null {
   return null;
 }
 
-export default function Hero({ restaurants }: Props) {
+export default function Hero({ restaurants, areaLinks }: Props) {
   const [search, setSearch] = useState("");
   const [scrollY, setScrollY] = useState(0);
   const [showDropdown, setShowDropdown] = useState(false);
@@ -264,10 +255,10 @@ export default function Hero({ restaurants }: Props) {
 
         {/* Area chips */}
         <div className="flex flex-wrap items-center justify-center gap-2">
-          {AREAS.map((area) => (
+          {areaLinks.map(({ name: area, href }) => (
             <Link
               key={area}
-              href={`/explore?area=${encodeURIComponent(area)}`}
+              href={href}
               onClick={() => trackEvent("area_chip_click", { area })}
               prefetch={false}
               className="font-sans text-[0.72rem] tracking-wide px-4 py-1.5 rounded-full border border-green-300/40 text-green-300/70 hover:border-green-300/50 hover:text-green-300/80 transition-all duration-200"

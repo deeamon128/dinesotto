@@ -1,5 +1,6 @@
 import { createServerSupabaseClient } from './server'
 import { mapRestaurant } from './mappers'
+import { buildAreas } from '@/lib/areas'
 
 interface GetRestaurantsOptions {
   orderBy?: string;
@@ -98,7 +99,8 @@ export async function getFilterOptions() {
 
   if (!data) return { areas: [], cuisines: [], occasions: [] }
 
-  const areas = [...new Set(data.map(r => r.area).filter(Boolean))].sort() as string[]
+  // One entry per area, even when the data spells it differently ("Earl's court" / "Earl's Court")
+  const areas = buildAreas(data.map(r => r.area)).map(a => a.name)
   const cuisines = [...new Set(data.map(r => r.cuisine).filter(Boolean))].sort() as string[]
   const occasions = [...new Set(data.flatMap(r => r.occasions ?? []).filter(Boolean))].sort() as string[]
 
