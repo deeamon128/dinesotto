@@ -17,8 +17,45 @@ const AREAS = [
   "Mayfair",
 ];
 
+export type SearchRestaurant = Pick<
+  MappedRestaurant,
+  "name" | "slug" | "cuisine" | "area" | "noise"
+>;
+
 interface Props {
-  restaurants: MappedRestaurant[];
+  restaurants: SearchRestaurant[];
+}
+
+// Lowercase and strip accents, so "cafe" matches "Café".
+function normalize(text: string) {
+  return text
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
+}
+
+// True if `query` appears at the start of a word in `text`.
+function matchesWordStart(text: string, query: string) {
+  let i = text.indexOf(query);
+  while (i !== -1) {
+    if (i === 0 || !/[a-z0-9]/.test(text[i - 1])) return true;
+    i = text.indexOf(query, i + 1);
+  }
+  return false;
+}
+
+// 0 = name starts with query, 1 = a word in the name does,
+// 2 = a word in area/cuisine does, null = no match.
+function matchRank(r: SearchRestaurant, query: string): number | null {
+  const name = normalize(r.name);
+  if (name.startsWith(query)) return 0;
+  if (matchesWordStart(name, query)) return 1;
+  if (
+    matchesWordStart(normalize(r.area), query) ||
+    matchesWordStart(normalize(r.cuisine), query)
+  )
+    return 2;
+  return null;
 }
 
 export default function Hero({ restaurants }: Props) {
@@ -52,19 +89,16 @@ export default function Hero({ restaurants }: Props) {
 
   const noiseOpacity = Math.max(0, 1 - scrollY / 400);
 
-  const suggestions =
-    search.length > 0
-      ? restaurants
-          .filter((r) => {
-            const q = search.toLowerCase();
-            return (
-              r.name.toLowerCase().includes(q) ||
-              r.area.toLowerCase().includes(q) ||
-              r.cuisine.toLowerCase().includes(q)
-            );
-          })
-          .slice(0, 5)
-      : [];
+  // Names first, then area/cuisine; ties keep the score order from the server.
+  const query = normalize(search.trim());
+  const suggestions = query
+    ? restaurants
+        .map((r) => ({ r, rank: matchRank(r, query) }))
+        .filter((m): m is { r: SearchRestaurant; rank: number } => m.rank !== null)
+        .sort((a, b) => a.rank - b.rank)
+        .slice(0, 5)
+        .map((m) => m.r)
+    : [];
 
   function handleSearch() {
     if (!search.trim()) return;
@@ -73,7 +107,7 @@ export default function Hero({ restaurants }: Props) {
     router.push(`/explore?search=${encodeURIComponent(search.trim())}`);
   }
 
-  function handleSelect(restaurant: MappedRestaurant) {
+  function handleSelect(restaurant: SearchRestaurant) {
     trackEvent("search_result_clicked", { restaurant: restaurant.name });
     setShowDropdown(false);
     router.push(`/restaurant/${restaurant.slug}`);

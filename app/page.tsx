@@ -25,7 +25,7 @@ export default async function Home() {
     { count: verifiedCount },
     { count: ratingsCount },
   ] = await Promise.all([
-    getRestaurants({ limit: 30 }),
+    getRestaurants(),
     getRestaurants({ orderBy: "created_at", limit: 3 }),
     supabase.from("restaurants").select("*", { count: "exact", head: true }),
     supabase
@@ -40,7 +40,15 @@ export default async function Home() {
 
   return (
     <main>
-      <Hero restaurants={allRestaurants} />
+      <Hero
+        restaurants={allRestaurants.map(({ name, slug, cuisine, area, noise }) => ({
+          name,
+          slug,
+          cuisine,
+          area,
+          noise,
+        }))}
+      />
       <TrustBar
         totalRestaurants={totalRestaurants ?? 0}
         verifiedCount={verifiedCount ?? 0}
