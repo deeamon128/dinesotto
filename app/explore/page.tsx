@@ -1,7 +1,7 @@
 export const metadata = {
-  title: "Explore Quiet Restaurants",
+  title: "Quiet Restaurants in London by Noise Level",
   description:
-    "Browse London restaurants rated by noise level, music volume, and table spacing.",
+    "Find quiet restaurants in London — Soho, South Kensington and more. Filter by noise level, music volume and table spacing, rated by real diners.",
 };
 
 import ExploreWrapper from "@/components/explore/ExploreWrapper";

@@ -12,13 +12,18 @@ export default function RatePromptBubble() {
     if (sessionStorage.getItem("rate-prompt-dismissed")) return;
 
     const handleScroll = () => {
-      const scrolled = window.scrollY;
       const total = document.documentElement.scrollHeight - window.innerHeight;
-      if (scrolled / total > 0.5) setVisible(true);
-      trackEvent("rate_prompt_bubble_shown");
+      if (total <= 0 || window.scrollY / total <= 0.5) return;
+
+      // Show once, track once, then stop listening.
+      window.removeEventListener("scroll", handleScroll);
+      setVisible(true);
+      trackEvent("rate_prompt_bubble_shown", {
+        page_path: window.location.pathname,
+      });
     };
 
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 

@@ -1,5 +1,6 @@
 import { MapPin, BadgeCheck } from "lucide-react";
 import Image from "next/image";
+import TrackedLink from "@/components/ui/TrackedLink";
 
 interface Props {
   photo?: string;
@@ -138,20 +139,24 @@ export default function RestaurantHero({
         {/* Reserve CTA */}
         {bookingUrl && (
           <div className="mt-6 flex items-center gap-4">
-            <a
+            <TrackedLink
               href={bookingUrl}
               target="_blank"
               rel="noopener noreferrer"
+              eventName="reserve_table_click"
+              eventParams={{ restaurant: name, location: "restaurant_page" }}
               className="bg-amber hover:bg-amber/80 text-green-900 font-sans text-sm tracking-wide px-5 py-2.5 rounded transition-colors"
             >
               Reserve a table →
-            </a>
-            <a
+            </TrackedLink>
+            <TrackedLink
               href="#rate"
+              eventName="rate_cta_click"
+              eventParams={{ restaurant: name, location: "restaurant_hero" }}
               className="border border-green-300/30 hover:border-green-300/60 text-green-300/60 hover:text-green-100 font-sans text-sm tracking-wide px-5 py-2.5 rounded transition-all"
             >
               Rate your visit
-            </a>
+            </TrackedLink>
           </div>
         )}
 
