@@ -9,7 +9,11 @@ import NoiseHeatmap from "@/components/restaurant/NoiseHeatmap";
 import Reviews from "@/components/restaurant/Reviews";
 import RatingForm from "@/components/restaurant/RatingForm";
 import RatePromptBubble from "@/components/restaurant/RatePromptBubble";
-import { fitTitle, withSiteName } from "@/lib/seo";
+import {
+  fitTitle,
+  withSiteName,
+  restaurantMetaDescription,
+} from "@/lib/seo";
 
 export const revalidate = 3600;
 
@@ -36,7 +40,7 @@ export async function generateMetadata({ params }: Props) {
 
   return {
     title,
-    description: `${restaurant.name} is a ${restaurant.cuisine} restaurant in ${restaurant.area}, London. Noise rating: ${restaurant.score}/10. See when it's quietest by day and time — rated by real visitors on DineSotto.`,
+    description: restaurantMetaDescription(restaurant),
     alternates: {
       canonical: `https://www.dinesotto.com/restaurant/${slug}`,
     },
