@@ -6,6 +6,7 @@ import HowItWorks from "@/components/home/HowItWorks";
 import CTABand from "@/components/home/CTABand";
 import { getRestaurants } from "@/lib/supabase/queries";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
+import { SITE_NAME, SITE_URL } from "@/lib/seo";
 
 export const metadata = {
   alternates: { canonical: "/" },
@@ -42,8 +43,36 @@ export default async function Home() {
       .eq("status", "approved"),
   ]);
 
+  const schema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": `${SITE_URL}/#website`,
+        name: SITE_NAME,
+        url: SITE_URL,
+        publisher: { "@id": `${SITE_URL}/#organization` },
+      },
+      {
+        "@type": "Organization",
+        "@id": `${SITE_URL}/#organization`,
+        name: SITE_NAME,
+        url: SITE_URL,
+        logo: `${SITE_URL}/logo.png`,
+        sameAs: [
+          "https://www.instagram.com/dinesottouk/",
+          "https://www.threads.com/@dinesottouk",
+        ],
+      },
+    ],
+  };
+
   return (
     <main>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+      />
       <Hero
         restaurants={allRestaurants.map(({ name, slug, cuisine, area, noise }) => ({
           name,
