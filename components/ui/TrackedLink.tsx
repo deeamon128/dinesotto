@@ -8,7 +8,7 @@ interface Props extends AnchorHTMLAttributes<HTMLAnchorElement> {
   eventParams?: Record<string, string | number>;
 }
 
-// Plain <a> that sends a GA event on click — lets server components track clicks.
+// Plain <a> that sends a GA event on click, so server components can track clicks.
 export default function TrackedLink({
   eventName,
   eventParams,

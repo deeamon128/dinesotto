@@ -7,6 +7,10 @@ import CTABand from "@/components/home/CTABand";
 import { getRestaurants } from "@/lib/supabase/queries";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 
+export const metadata = {
+  alternates: { canonical: "/" },
+};
+
 export const revalidate = 3600;
 
 export default async function Home() {

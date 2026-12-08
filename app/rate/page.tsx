@@ -2,6 +2,7 @@ export const metadata = {
   title: "Rate a Restaurant",
   description:
     "Share your experience and help others find quiet restaurants in London.",
+  alternates: { canonical: "/rate" },
 };
 
 import { getRestaurants } from "@/lib/supabase/queries";

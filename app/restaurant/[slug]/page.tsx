@@ -9,6 +9,7 @@ import NoiseHeatmap from "@/components/restaurant/NoiseHeatmap";
 import Reviews from "@/components/restaurant/Reviews";
 import RatingForm from "@/components/restaurant/RatingForm";
 import RatePromptBubble from "@/components/restaurant/RatePromptBubble";
+import { fitTitle, withSiteName } from "@/lib/seo";
 
 export const revalidate = 3600;
 
@@ -22,14 +23,25 @@ export async function generateMetadata({ params }: Props) {
 
   if (!restaurant) return {};
 
+  const title = fitTitle(
+    restaurant.area
+      ? [
+          `${restaurant.name} | Quiet restaurant in ${restaurant.area}`,
+          `${restaurant.name}, ${restaurant.area}`,
+          restaurant.name,
+        ]
+      : [`${restaurant.name} | Quiet restaurant in London`, restaurant.name],
+  );
+  const fullTitle = withSiteName(title);
+
   return {
-    title: `${restaurant.name} — quiet restaurant in ${restaurant.area}`,
+    title,
     description: `${restaurant.name} is a ${restaurant.cuisine} restaurant in ${restaurant.area}, London. Noise rating: ${restaurant.score}/10. See when it's quietest by day and time — rated by real visitors on DineSotto.`,
     alternates: {
       canonical: `https://www.dinesotto.com/restaurant/${slug}`,
     },
     openGraph: {
-      title: `${restaurant.name} — Noise Rating & Quiet Dining Guide`,
+      title: fullTitle,
       description: `Community noise rating for ${restaurant.name} in ${restaurant.area}. ${restaurant.cuisine} · ${restaurant.price} · See when it's quietest.`,
       url: `https://www.dinesotto.com/restaurant/${slug}`,
       images: restaurant.photo
@@ -45,7 +57,7 @@ export async function generateMetadata({ params }: Props) {
     },
     twitter: {
       card: "summary_large_image",
-      title: `${restaurant.name} — Noise Rating`,
+      title: fullTitle,
       description: `Is ${restaurant.name} quiet? See community noise ratings by time and day.`,
     },
   };
