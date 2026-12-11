@@ -4,39 +4,41 @@ import { useEffect, useRef, useState } from "react";
 
 const STATS = [
   {
-    number: "1 in 6",
+    number: "1 in 3",
     animated: null,
-    label: "people in the UK live with hearing loss",
+    label: "adults in the UK are deaf, have hearing loss or tinnitus",
     context:
-      "That is 12 million people today, rising to 14.2 million by 2035. Most restaurant guides ignore all of them.",
-    source: "Hearing Review",
-    href: "https://hearingreview.com/hearing-loss/most-adult-britons-struggle-hear-noisy-environments",
+      "That is more than 18 million people. Most restaurant guides ignore all of them.",
+    source: "RNID",
+    href: "https://rnid.org.uk/about-us/research-and-policy/facts-and-figures/prevalence-of-deafness-and-hearing-loss",
   },
   {
     number: "62%",
     animated: { target: 62, suffix: "%" },
-    label: "of UK adults struggle to hear conversations in noisy environments",
+    label:
+      "of UK adults sometimes struggle to hear a conversation over background noise",
     context:
-      "Nearly two in three people are affected, not only those with diagnosed hearing loss. The cocktail party effect is something almost everyone experiences at some point, in any busy room.",
-    source: "Hearing Review",
+      "Another 8% say they always do. This is not only about diagnosed hearing loss: in a busy room, most people find it harder to follow what is being said.",
+    source: "Eargym survey of 2,001 UK adults, 2024",
     href: "https://hearingreview.com/hearing-loss/most-adult-britons-struggle-hear-noisy-environments",
   },
   {
     number: "76 dB+",
     animated: { target: 76, suffix: " dB+" },
-    label: "is the average noise level in many London restaurants",
+    label: "measured in more than half of the London restaurants surveyed",
     context:
-      "Above this threshold, normal conversation becomes genuinely difficult. Some London venues exceed 90 dB and that's louder than a lawnmower.",
-    source: "Quiet Coalition",
+      "At their busiest, some venues reach 90 dB, about as loud as a lawnmower.",
+    source: "SoundPrint, via Quiet Coalition",
     href: "https://quietcoalition.org/londons-restaurants-are-the-loudest-in-europe/",
   },
   {
     number: "91%",
     animated: { target: 91, suffix: "%" },
-    label: "of people say they would not return to a loud venue",
+    label:
+      "of people with hearing loss would not return to a venue that is too noisy",
     context:
-      "And close to eight in ten UK residents have already left a restaurant, café or bar because it was too loud.",
-    source: "Action on Hearing Loss",
+      "And it is not only them: nearly half of the general public (49%) have left a café, pub or restaurant because it was too noisy.",
+    source: "Action on Hearing Loss (now RNID)",
     href: "https://rnid.org.uk/wp-content/uploads/2020/05/A1286_Cafe-pubs-and-restaurants-policy-statement.pdf",
   },
 ];
